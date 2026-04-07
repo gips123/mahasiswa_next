@@ -1,57 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
-import { useMemo, useState } from "react";
 import Image from "next/image";
 
-import { loginSchema } from "@/lib/schemas/auth";
-import { useAuthStore } from "@/lib/store/auth.store";
-
-type FieldErrors = Partial<Record<"email" | "password", string>>;
+import { useLoginForm } from "@/app/(auth)/login/hooks/useLoginForm";
 
 export default function LoginForm() {
-  const router = useRouter();
-  const searchParams = useSearchParams();
-
-  const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
-
-  const isLoading = useAuthStore((state) => state.isLoading);
-  const storeError = useAuthStore((state) => state.error);
-  const login = useAuthStore((state) => state.login);
-  const clearError = useAuthStore((state) => state.clearError);
-
-  const success = useMemo(() => searchParams.get("success"), [searchParams]);
-
-  async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    clearError();
-    setFieldErrors({});
-
-    const formData = new FormData(event.currentTarget);
-    const payload = {
-      email: String(formData.get("email") ?? "").trim(),
-      password: String(formData.get("password") ?? "").trim(),
-    };
-
-    const parsed = loginSchema.safeParse(payload);
-    if (!parsed.success) {
-      const issues = parsed.error.flatten().fieldErrors;
-      setFieldErrors({
-        email: issues.email?.[0],
-        password: issues.password?.[0],
-      });
-      return;
-    }
-
-    try {
-      await login(parsed.data);
-      router.replace("/dashboard");
-      router.refresh();
-    } catch {
-      // Error already handled in store state.
-    }
-  }
+  const { success, fieldErrors, isLoading, storeError, handleSubmit } = useLoginForm();
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-gray-50 px-4">
@@ -79,7 +34,7 @@ export default function LoginForm() {
           </p>
         ) : null}
 
-        <form onSubmit={onSubmit} className="mt-3 space-y-4">
+        <form onSubmit={handleSubmit} className="mt-3 space-y-4">
           <div>
             <label htmlFor="email" className="mb-1 block text-sm font-medium text-gray-700">
               Email

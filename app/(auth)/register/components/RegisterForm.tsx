@@ -1,63 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useState } from "react";
 import Image from "next/image";
-import { registerSchema } from "@/lib/schemas/auth";
-import { useAuthStore } from "@/lib/store/auth.store";
-
-type FieldErrors = Partial<
-  Record<"name" | "email" | "password" | "confirmPassword", string>
->;
+import { useRegisterForm } from "@/app/(auth)/register/hooks/useRegisterForm";
 
 export default function RegisterForm() {
-  const router = useRouter();
-  const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
-
-  const isLoading = useAuthStore((state) => state.isLoading);
-  const storeError = useAuthStore((state) => state.error);
-  const register = useAuthStore((state) => state.register);
-  const clearError = useAuthStore((state) => state.clearError);
-
-  async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    clearError();
-    setFieldErrors({});
-
-    const formData = new FormData(event.currentTarget);
-    const payload = {
-      name: String(formData.get("name") ?? "").trim(),
-      email: String(formData.get("email") ?? "").trim(),
-      password: String(formData.get("password") ?? "").trim(),
-      confirmPassword: String(formData.get("confirmPassword") ?? "").trim(),
-    };
-
-    const parsed = registerSchema.safeParse(payload);
-    if (!parsed.success) {
-      const issues = parsed.error.flatten().fieldErrors;
-      setFieldErrors({
-        name: issues.name?.[0],
-        email: issues.email?.[0],
-        password: issues.password?.[0],
-        confirmPassword: issues.confirmPassword?.[0],
-      });
-      return;
-    }
-
-    try {
-      await register({
-        name: parsed.data.name,
-        email: parsed.data.email,
-        password: parsed.data.password,
-      });
-
-      router.replace("/login?success=Registrasi%20berhasil%2C%20silakan%20login");
-      router.refresh();
-    } catch {
-      // Error already handled in store state.
-    }
-  }
+  const { fieldErrors, isLoading, storeError, handleSubmit } = useRegisterForm();
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-gray-50 px-4">
@@ -81,7 +29,7 @@ export default function RegisterForm() {
           </p>
         ) : null}
 
-        <form onSubmit={onSubmit} className="mt-6 space-y-4">
+        <form onSubmit={handleSubmit} className="mt-6 space-y-4">
           <div>
             <label htmlFor="name" className="mb-1 block text-sm font-medium text-gray-700">
               Nama

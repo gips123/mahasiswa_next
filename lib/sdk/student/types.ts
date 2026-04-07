@@ -21,9 +21,12 @@ export type UpdateStudentPayload = Partial<CreateStudentPayload>;
 
 export type StudentsQueryParams = {
   q?: string;
+  nim?: string;
+  email?: string;
   page?: number;
   limit?: number;
   jurusan?: string;
+  next_cursor?: string;
 };
 
 export type PaginationMeta = {
@@ -31,6 +34,8 @@ export type PaginationMeta = {
   total_page: number;
   current_page: number;
   per_page: number;
+  has_more?: boolean;
+  next_cursor?: string | null;
 };
 
 export type StudentsListResponse = {
@@ -45,4 +50,8 @@ export type StudentDetailResponse = {
 export type StudentMutationResponse = {
   message: string;
   data: Student;
+};
+
+export type JurusanOptionsResponse = {
+  data: string[];
 };

@@ -4,8 +4,9 @@ import axios from "axios";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 
-import { login, register } from "@/lib/sdk/auth/methods";
-import type { AuthUser } from "@/lib/sdk/auth/types";
+import { login } from "@/lib/sdk/auth/login/methods";
+import type { LoginUser } from "@/lib/sdk/auth/login/types";
+import { register } from "@/lib/sdk/auth/register/methods";
 
 type LoginInput = {
   email: string;
@@ -20,7 +21,7 @@ type RegisterInput = {
 
 type AuthState = {
   token: string | null;
-  user: AuthUser | null;
+  user: LoginUser | null;
   isLoading: boolean;
   error: string | null;
   clearError: () => void;

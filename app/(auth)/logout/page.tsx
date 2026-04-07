@@ -10,18 +10,9 @@ export default function LogoutPage() {
   const logout = useAuthStore((state) => state.logout);
 
   useEffect(() => {
-    async function runLogout() {
-      try {
-        await fetch("/api/auth/logout", { method: "POST" });
-      } catch {
-      }
-
-      logout();
-      router.replace("/login?success=Logout%20berhasil");
-      router.refresh();
-    }
-
-    runLogout();
+    logout();
+    router.replace("/login?success=Logout%20berhasil");
+    router.refresh();
   }, [logout, router]);
 
   return (
