@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-type DataTableColumn<T> = {
+export type DataTableColumn<T> = {
   key: keyof T;
   label: string;
   render?: (value: T[keyof T], row: T) => ReactNode;
@@ -11,15 +11,19 @@ type DataTableProps<T extends Record<string, unknown>> = {
   columns: DataTableColumn<T>[];
   data: T[];
   emptyText?: string;
+  getRowKey?: (row: T, index: number) => string;
+  embedded?: boolean;
 };
 
 export default function DataTable<T extends Record<string, unknown>>({
   columns,
   data,
   emptyText = "Data tidak tersedia.",
+  getRowKey,
+  embedded = false,
 }: DataTableProps<T>) {
   return (
-    <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white">
+    <div className={embedded ? "overflow-x-auto" : "overflow-x-auto rounded-xl border border-gray-200 bg-white"}>
       <table className="min-w-full divide-y divide-gray-200">
         <thead className="bg-gray-50">
           <tr>
@@ -46,7 +50,7 @@ export default function DataTable<T extends Record<string, unknown>>({
             </tr>
           ) : (
             data.map((row, index) => (
-              <tr key={index} className="hover:bg-gray-50">
+              <tr key={getRowKey ? getRowKey(row, index) : String(index)} className="hover:bg-gray-50">
                 {columns.map((column) => {
                   const value = row[column.key];
 

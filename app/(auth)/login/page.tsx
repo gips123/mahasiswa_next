@@ -1,5 +1,5 @@
-import LoginForm from "@/app/(auth)/login/core/LoginForm";
+import LoginContent from "./components/login-content";
 
 export default function LoginPage() {
-  return <LoginForm />;
+  return <LoginContent />;
 }

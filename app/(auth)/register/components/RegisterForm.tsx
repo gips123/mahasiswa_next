@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-
+import Image from "next/image";
 import { registerSchema } from "@/lib/schemas/auth";
 import { useAuthStore } from "@/lib/store/auth.store";
 
@@ -61,9 +61,19 @@ export default function RegisterForm() {
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-gray-50 px-4">
-      <section className="w-full max-w-md rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
-        <h1 className="text-2xl font-semibold text-gray-900">Register</h1>
-        <p className="mt-1 text-sm text-gray-500">Buat akun baru untuk menggunakan aplikasi.</p>
+      <section className="w-full max-w-md rounded-2xl border border-gray-200 bg-white p-10 shadow-sm">
+        <div className="flex justify-center item-center pt-5 pb-10">
+            <Image
+            src="/logo.png"
+            alt="Login Illustration"
+            width={100}
+            height={100}
+            />
+        </div>
+        <div className="justify-center flex flex-col items-center">
+          <h1 className="text-2xl font-semibold text-gray-900">Create Account</h1>
+          <p className="mt-1 text-sm text-gray-500">Create a new account to get started.</p>
+        </div>
 
         {storeError ? (
           <p className="mt-4 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
@@ -80,7 +90,7 @@ export default function RegisterForm() {
               id="name"
               name="name"
               type="text"
-              className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm outline-none ring-0 transition focus:border-gray-900"
+              className="w-full rounded-lg border border-gray-300 px-3 py-3 text-sm outline-none ring-0 transition focus:border-gray-900"
               placeholder="Nama lengkap"
               disabled={isLoading}
             />
@@ -95,7 +105,7 @@ export default function RegisterForm() {
               id="email"
               name="email"
               type="email"
-              className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm outline-none ring-0 transition focus:border-gray-900"
+              className="w-full rounded-lg border border-gray-300 px-3 py-3 text-sm outline-none ring-0 transition focus:border-gray-900"
               placeholder="you@example.com"
               disabled={isLoading}
             />
@@ -110,7 +120,7 @@ export default function RegisterForm() {
               id="password"
               name="password"
               type="password"
-              className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm outline-none ring-0 transition focus:border-gray-900"
+              className="w-full rounded-lg border border-gray-300 px-3 py-3 text-sm outline-none ring-0 transition focus:border-gray-900"
               placeholder="••••••••"
               disabled={isLoading}
             />
@@ -130,7 +140,7 @@ export default function RegisterForm() {
               id="confirmPassword"
               name="confirmPassword"
               type="password"
-              className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm outline-none ring-0 transition focus:border-gray-900"
+              className="w-full rounded-lg border border-gray-300 px-3 py-3 text-sm outline-none ring-0 transition focus:border-gray-900"
               placeholder="••••••••"
               disabled={isLoading}
             />
@@ -142,7 +152,7 @@ export default function RegisterForm() {
           <button
             type="submit"
             disabled={isLoading}
-            className="w-full rounded-lg bg-gray-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-gray-800 disabled:cursor-not-allowed disabled:bg-gray-400"
+            className="w-full rounded-lg bg-gray-900 px-4 py-3 text-sm font-medium text-white transition hover:bg-gray-800 disabled:cursor-not-allowed disabled:bg-gray-400 mt-6"
           >
             {isLoading ? "Memproses..." : "Register"}
           </button>

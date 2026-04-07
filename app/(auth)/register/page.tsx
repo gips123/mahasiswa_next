@@ -1,5 +1,5 @@
-import RegisterForm from "@/app/(auth)/register/core/RegisterForm";
+import RegisterContent from "./components/register-content";
 
 export default function RegisterPage() {
-  return <RegisterForm />;
+  return <RegisterContent />;
 }

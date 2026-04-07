@@ -50,6 +50,14 @@ function clearTokenCookie() {
   document.cookie = "token=; Path=/; Max-Age=0; SameSite=Lax";
 }
 
+function setTokenLocalStorage(token: string) {
+  window.localStorage.setItem("token", token);
+}
+
+function clearTokenLocalStorage() {
+  window.localStorage.removeItem("token");
+}
+
 export const useAuthStore = create<AuthState>()(
   persist(
     (set) => ({
@@ -67,6 +75,7 @@ export const useAuthStore = create<AuthState>()(
           const response = await login(payload);
 
           setTokenCookie(response.token);
+          setTokenLocalStorage(response.token);
           set({ token: response.token, user: response.data, isLoading: false, error: null });
         } catch (error) {
           set({ isLoading: false, error: toErrorMessage(error, "Login gagal") });
@@ -88,6 +97,7 @@ export const useAuthStore = create<AuthState>()(
 
       logout: () => {
         clearTokenCookie();
+        clearTokenLocalStorage();
         set({ token: null, user: null, error: null });
       },
     }),

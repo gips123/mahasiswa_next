@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
-const protectedPaths = ["/dashboard", "/students"];
+const protectedPaths = ["/dashboard", "/mahasiswa", "/students", "/profile"];
 const authPaths = ["/login", "/register"];
 
 function isProtectedPath(pathname: string) {
@@ -16,6 +16,15 @@ export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const token = request.cookies.get("token")?.value;
 
+  if (pathname === "/students" || pathname.startsWith("/students/")) {
+    let targetPath = pathname.replace("/students", "/mahasiswa");
+    if (pathname === "/students/add") {
+      targetPath = "/mahasiswa/tambah";
+    }
+
+    return NextResponse.redirect(new URL(targetPath, request.url));
+  }
+
   if (isProtectedPath(pathname) && !token) {
     return NextResponse.redirect(new URL("/login", request.url));
   }
@@ -28,5 +37,12 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/dashboard/:path*", "/students/:path*", "/login", "/register"],
+  matcher: [
+    "/dashboard/:path*",
+    "/mahasiswa/:path*",
+    "/students/:path*",
+    "/profile/:path*",
+    "/login",
+    "/register",
+  ],
 };

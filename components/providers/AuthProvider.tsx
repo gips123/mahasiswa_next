@@ -17,8 +17,14 @@ export default function AuthProvider({ children }: AuthProviderProps) {
   }, []);
 
   useEffect(() => {
-    if (!token) return;
+    if (!token) {
+      document.cookie = "token=; Path=/; Max-Age=0; SameSite=Lax";
+      window.localStorage.removeItem("token");
+      return;
+    }
+
     document.cookie = `token=${token}; Path=/; Max-Age=86400; SameSite=Lax`;
+    window.localStorage.setItem("token", token);
   }, [token]);
 
   return <>{children}</>;

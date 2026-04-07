@@ -10,8 +10,7 @@ type SidebarItem = {
 
 const menuItems: SidebarItem[] = [
   { label: "Dashboard", href: "/dashboard" },
-  { label: "Students", href: "/students" },
-  { label: "Add Student", href: "/students/add" },
+  { label: "Mahasiswa", href: "/mahasiswa" },
 ];
 
 function isActive(pathname: string, href: string) {
@@ -22,7 +21,7 @@ export default function Sidebar() {
   const pathname = usePathname();
 
   return (
-    <aside className="h-screen w-64 border-r border-gray-200 bg-white p-4">
+    <aside className="flex h-screen w-64 flex-col border-r border-gray-200 bg-white p-4">
       <div className="mb-6 px-2">
         <p className="text-lg font-bold text-gray-900">Mahasiswa App</p>
       </div>
@@ -46,6 +45,15 @@ export default function Sidebar() {
           );
         })}
       </nav>
+
+      <div className="mt-auto pt-4">
+        <Link
+          href="/logout"
+          className="w-full rounded-lg border border-red-200 px-3 py-2 text-sm font-medium text-red-700 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-60"
+        >
+          Logout
+        </Link>
+      </div>
     </aside>
   );
 }
