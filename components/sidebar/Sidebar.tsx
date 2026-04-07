@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import Image from "next/image";
 
 type SidebarItem = {
   label: string;
@@ -23,7 +24,7 @@ export default function Sidebar() {
   return (
     <aside className="flex h-screen w-64 flex-col border-r border-gray-200 bg-white p-4">
       <div className="mb-6 px-2">
-        <p className="text-lg font-bold text-gray-900">Mahasiswa App</p>
+        <p className="text-2xl font-bold text-gray-900">DMahasiswa</p>
       </div>
 
       <nav className="space-y-1">

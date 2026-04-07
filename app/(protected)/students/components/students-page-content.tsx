@@ -7,6 +7,7 @@ import StudentsTableFooter from "@/app/(protected)/students/components/table/stu
 import { useStudentsPage } from "@/app/(protected)/students/hooks/useStudentsPage";
 import DataTable from "@/components/table/DataTable";
 import type { Student } from "@/lib/sdk/student/types";
+import { ConfirmationModal } from "@/components/modals/confirmation-modals";
 
 export default function StudentsPageContent() {
   const {
@@ -21,8 +22,14 @@ export default function StudentsPageContent() {
     canNext,
     setPage,
     setSearchInput,
+    searchBy,
+    setSearchBy,
+    executeSearch,
     setJurusanFilter,
     resetFilters,
+    studentToDelete,
+    setStudentToDelete,
+    executeDelete,
   } = useStudentsPage();
 
   return (
@@ -30,7 +37,7 @@ export default function StudentsPageContent() {
       <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
         <div>
           <h1 className="text-2xl font-semibold text-gray-900">Daftar Mahasiswa</h1>
-          <p className="text-sm text-gray-600">Kelola data mahasiswa secara cepat dan rapi.</p>
+          <p className="text-sm text-gray-600">Kelola data mahasiswa.</p>
         </div>
 
         <Link
@@ -48,11 +55,13 @@ export default function StudentsPageContent() {
       <section className="overflow-hidden rounded-xl border border-gray-200 bg-white">
         <StudentsFilterToolbar
           searchInput={searchInput}
+          searchBy={searchBy}
+          onSearchByChange={setSearchBy}
           jurusanFilter={jurusanFilter}
           onSearchChange={(value) => {
-            setPage(1);
             setSearchInput(value);
           }}
+          onSearchSubmit={executeSearch}
           onJurusanChange={(value) => {
             setPage(1);
             setJurusanFilter(value);
@@ -80,6 +89,18 @@ export default function StudentsPageContent() {
           onNext={() => setPage((prev) => prev + 1)}
         />
       </section>
+
+      <ConfirmationModal
+        isOpen={studentToDelete !== null}
+        onClose={() => setStudentToDelete(null)}
+        onConfirm={executeDelete}
+        title="Konfirmasi Hapus Data"
+        description="Apakah Anda yakin ingin menghapus data mahasiswa ini? Data yang sudah dihapus tidak dapat dikembalikan."
+        confirmText="Hapus"
+        cancelText="Batal"
+        type="danger"
+        isLoading={isLoading}
+      />
     </main>
   );
 }

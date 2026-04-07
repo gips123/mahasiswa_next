@@ -23,8 +23,6 @@ export function useAddStudentForm() {
     }
 
     router.push("/mahasiswa");
-    router.refresh();
-    setIsLoading(false);
   }
 
   return {

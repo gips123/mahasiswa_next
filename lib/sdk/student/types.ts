@@ -22,6 +22,7 @@ export type UpdateStudentPayload = Partial<CreateStudentPayload>;
 export type StudentsQueryParams = {
   q?: string;
   nim?: string;
+  nama?: string;
   email?: string;
   page?: number;
   limit?: number;

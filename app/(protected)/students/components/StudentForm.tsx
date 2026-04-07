@@ -1,6 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import { Loader2 } from "lucide-react";
+import { ConfirmationModal } from "@/components/modals/confirmation-modals";
+import { toast } from "@/components/toast/toast";
 
 import {
   jurusanOptions,
@@ -28,6 +31,8 @@ export default function StudentForm({
   onSubmit,
 }: StudentFormProps) {
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
+  const [isConfirmOpen, setIsConfirmOpen] = useState(false);
+  const [pendingData, setPendingData] = useState<StudentFormValues | null>(null);
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -55,51 +60,68 @@ export default function StudentForm({
       return;
     }
 
-    await onSubmit(parsed.data);
+    setPendingData(parsed.data);
+    setIsConfirmOpen(true);
+  }
+
+  async function handleConfirm() {
+    if (pendingData) {
+      setIsConfirmOpen(false);
+      try {
+        await onSubmit(pendingData);
+        toast.success(
+          "Berhasil!", 
+          `Data mahasiswa ${pendingData.nama} berhasil ${initialValues ? "disimpan" : "ditambahkan"}`
+        );
+      } catch (error) {
+        toast.error("Terjadi Kesalahan", "Gagal memproses data mahasiswa");
+      }
+    }
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4 rounded-xl border border-gray-200 bg-white p-5">
+    <>
+      <form onSubmit={handleSubmit} className="space-y-6">
       {error ? (
         <p className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
           {error}
         </p>
       ) : null}
 
-      <div className="grid gap-4 md:grid-cols-2">
-        <div>
-          <label htmlFor="nim" className="mb-1 block text-sm font-medium text-gray-700">
-            NIM
+      <div className="grid gap-6 md:grid-cols-2">
+        <div className="space-y-1.5">
+          <label htmlFor="nim" className="block text-sm font-medium text-gray-700">
+            Nomor Induk Mahasiswa (NIM) <span className="text-red-500">*</span>
           </label>
           <input
             id="nim"
             name="nim"
             defaultValue={initialValues?.nim ?? ""}
             disabled={isLoading}
-            className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-gray-900 outline-none"
+            className="w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm shadow-sm transition-all focus:border-gray-900 focus:outline-none focus:ring-1 focus:ring-gray-900 hover:border-gray-400 disabled:bg-gray-50 disabled:text-gray-500"
             placeholder="Contoh: 20230001"
           />
-          {fieldErrors.nim ? <p className="mt-1 text-xs text-red-600">{fieldErrors.nim}</p> : null}
+          {fieldErrors.nim ? <p className="text-xs text-red-600 mt-1">{fieldErrors.nim}</p> : null}
         </div>
 
-        <div>
-          <label htmlFor="nama" className="mb-1 block text-sm font-medium text-gray-700">
-            Nama
+        <div className="space-y-1.5">
+          <label htmlFor="nama" className="block text-sm font-medium text-gray-700">
+            Nama Lengkap <span className="text-red-500">*</span>
           </label>
           <input
             id="nama"
             name="nama"
             defaultValue={initialValues?.nama ?? ""}
             disabled={isLoading}
-            className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-gray-900 outline-none"
-            placeholder="Nama mahasiswa"
+            className="w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm shadow-sm transition-all focus:border-gray-900 focus:outline-none focus:ring-1 focus:ring-gray-900 hover:border-gray-400 disabled:bg-gray-50 disabled:text-gray-500"
+            placeholder="Ketikkan nama mahasiswa"
           />
-          {fieldErrors.nama ? <p className="mt-1 text-xs text-red-600">{fieldErrors.nama}</p> : null}
+          {fieldErrors.nama ? <p className="text-xs text-red-600 mt-1">{fieldErrors.nama}</p> : null}
         </div>
 
-        <div>
-          <label htmlFor="email" className="mb-1 block text-sm font-medium text-gray-700">
-            Email
+        <div className="space-y-1.5">
+          <label htmlFor="email" className="block text-sm font-medium text-gray-700">
+            Alamat Email <span className="text-red-500">*</span>
           </label>
           <input
             id="email"
@@ -107,22 +129,22 @@ export default function StudentForm({
             type="email"
             defaultValue={initialValues?.email ?? ""}
             disabled={isLoading}
-            className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-gray-900 outline-none"
-            placeholder="mahasiswa@example.com"
+            className="w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm shadow-sm transition-all focus:border-gray-900 focus:outline-none focus:ring-1 focus:ring-gray-900 hover:border-gray-400 disabled:bg-gray-50 disabled:text-gray-500"
+            placeholder="mahasiswa@kampus.ac.id"
           />
-          {fieldErrors.email ? <p className="mt-1 text-xs text-red-600">{fieldErrors.email}</p> : null}
+          {fieldErrors.email ? <p className="text-xs text-red-600 mt-1">{fieldErrors.email}</p> : null}
         </div>
 
-        <div>
-          <label htmlFor="jurusan" className="mb-1 block text-sm font-medium text-gray-700">
-            Jurusan
+        <div className="space-y-1.5">
+          <label htmlFor="jurusan" className="block text-sm font-medium text-gray-700">
+            Program Studi <span className="text-red-500">*</span>
           </label>
           <select
             id="jurusan"
             name="jurusan"
             defaultValue={initialValues?.jurusan ?? "Informatika"}
             disabled={isLoading}
-            className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-gray-900 outline-none"
+            className="w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm shadow-sm transition-all focus:border-gray-900 focus:outline-none focus:ring-1 focus:ring-gray-900 hover:border-gray-400 disabled:bg-gray-50 disabled:text-gray-500"
           >
             {jurusanOptions.map((jurusan) => (
               <option key={jurusan} value={jurusan}>
@@ -131,15 +153,12 @@ export default function StudentForm({
             ))}
           </select>
           {fieldErrors.jurusan ? (
-            <p className="mt-1 text-xs text-red-600">{fieldErrors.jurusan}</p>
+            <p className="text-xs text-red-600 mt-1">{fieldErrors.jurusan}</p>
           ) : null}
         </div>
 
-        <div>
-          <label
-            htmlFor="tanggal_lahir"
-            className="mb-1 block text-sm font-medium text-gray-700"
-          >
+        <div className="space-y-1.5">
+          <label htmlFor="tanggal_lahir" className="block text-sm font-medium text-gray-700">
             Tanggal Lahir
           </label>
           <input
@@ -148,21 +167,43 @@ export default function StudentForm({
             type="date"
             defaultValue={initialValues?.tanggal_lahir ?? ""}
             disabled={isLoading}
-            className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-gray-900 outline-none"
+            className="w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm shadow-sm transition-all focus:border-gray-900 focus:outline-none focus:ring-1 focus:ring-gray-900 hover:border-gray-400 disabled:bg-gray-50 disabled:text-gray-500"
           />
           {fieldErrors.tanggal_lahir ? (
-            <p className="mt-1 text-xs text-red-600">{fieldErrors.tanggal_lahir}</p>
+            <p className="text-xs text-red-600 mt-1">{fieldErrors.tanggal_lahir}</p>
           ) : null}
         </div>
       </div>
 
-      <button
-        type="submit"
-        disabled={isLoading}
-        className="rounded-lg bg-gray-900 px-4 py-2 text-sm font-medium text-white hover:bg-gray-800 disabled:cursor-not-allowed disabled:bg-gray-400"
-      >
-        {isLoading ? "Menyimpan..." : submitText}
-      </button>
+      <div className="pt-4 border-t border-gray-100 flex justify-end">
+        <button
+          type="submit"
+          disabled={isLoading}
+          className="inline-flex w-full sm:w-auto items-center justify-center rounded-lg bg-gray-900 px-6 py-2.5 text-sm font-medium text-white shadow-sm transition-colors hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-gray-900 focus:ring-offset-2 disabled:cursor-not-allowed disabled:bg-gray-400"
+        >
+          {isLoading ? (
+            <>
+              <Loader2 className="animate-spin -ml-1 mr-2 h-4 w-4 text-white" />
+              Memproses...
+            </>
+          ) : (
+            submitText
+          )}
+        </button>
+      </div>
     </form>
+
+    <ConfirmationModal
+      isOpen={isConfirmOpen}
+      onClose={() => setIsConfirmOpen(false)}
+      onConfirm={handleConfirm}
+      title="Konfirmasi Simpan Data"
+      description={`Anda yakin ingin ${initialValues ? "menyimpan perubahan" : "menambahkan"} mahasiswa ini?`}
+      confirmText="Ya, Simpan"
+      cancelText="Batal"
+      type="info"
+      isLoading={isLoading}
+    />
+    </>
   );
 }

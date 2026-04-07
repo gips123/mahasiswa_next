@@ -47,7 +47,6 @@ export function useLoginForm() {
       router.replace("/dashboard");
       router.refresh();
     } catch {
-      // Error state is already handled inside auth store.
     }
   }
 

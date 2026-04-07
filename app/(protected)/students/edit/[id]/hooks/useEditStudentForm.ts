@@ -55,8 +55,6 @@ export function useEditStudentForm(id: string) {
     }
 
     router.push("/mahasiswa");
-    router.refresh();
-    setIsSaving(false);
   }
 
   const initialValues = student

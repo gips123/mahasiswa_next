@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import NextTopLoader from 'nextjs-toploader';
 import Providers from "@/lib/provider/providers";
+import { ToastContainer } from "@/components/toast/toast";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -28,8 +30,14 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
+      <body className="min-h-full flex flex-col relative">
+        <NextTopLoader
+          color="#000000"
+          showSpinner={false}
+          zIndex={1600}
+        />
         <Providers>{children}</Providers>
+        <ToastContainer />
       </body>
     </html>
   );

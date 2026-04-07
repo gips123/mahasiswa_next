@@ -54,7 +54,6 @@ export function useRegisterForm() {
       router.replace("/login?success=Registrasi%20berhasil%2C%20silakan%20login");
       router.refresh();
     } catch {
-      // Error state is already handled inside auth store.
     }
   }
 

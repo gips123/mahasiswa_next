@@ -14,6 +14,7 @@ function toQueryString(params: StudentsQueryParams) {
 
   if (params.q) search.set("q", params.q);
   if (params.nim) search.set("nim", params.nim);
+  if (params.nama) search.set("nama", params.nama);
   if (params.email) search.set("email", params.email);
   if (params.page) search.set("page", String(params.page));
   if (params.limit) search.set("limit", String(params.limit));

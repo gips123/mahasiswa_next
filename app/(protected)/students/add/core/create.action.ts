@@ -1,5 +1,6 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
 import { serverApi } from "@/lib/server-api";
 import type { StudentFormValues } from "@/lib/schemas/student";
 import type { StudentMutationResponse } from "@/lib/sdk/student/types";
@@ -24,6 +25,8 @@ export async function createStudentAction(
       },
     });
 
+    revalidatePath("/mahasiswa");
+    revalidatePath("/students");
     return { success: true, error: null };
   } catch (error) {
     return {
