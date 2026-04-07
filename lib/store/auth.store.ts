@@ -1,0 +1,99 @@
+"use client";
+
+import axios from "axios";
+import { create } from "zustand";
+import { persist } from "zustand/middleware";
+
+import { login, register } from "@/lib/sdk/auth/methods";
+import type { AuthUser } from "@/lib/sdk/auth/types";
+
+type LoginInput = {
+  email: string;
+  password: string;
+};
+
+type RegisterInput = {
+  name: string;
+  email: string;
+  password: string;
+};
+
+type AuthState = {
+  token: string | null;
+  user: AuthUser | null;
+  isLoading: boolean;
+  error: string | null;
+  clearError: () => void;
+  login: (payload: LoginInput) => Promise<void>;
+  register: (payload: RegisterInput) => Promise<void>;
+  logout: () => void;
+};
+
+function toErrorMessage(error: unknown, fallback: string) {
+  if (axios.isAxiosError(error)) {
+    const message = (error.response?.data as { message?: string } | undefined)?.message;
+    return message ?? fallback;
+  }
+
+  if (error instanceof Error) {
+    return error.message;
+  }
+
+  return fallback;
+}
+
+function setTokenCookie(token: string) {
+  document.cookie = `token=${token}; Path=/; Max-Age=86400; SameSite=Lax`;
+}
+
+function clearTokenCookie() {
+  document.cookie = "token=; Path=/; Max-Age=0; SameSite=Lax";
+}
+
+export const useAuthStore = create<AuthState>()(
+  persist(
+    (set) => ({
+      token: null,
+      user: null,
+      isLoading: false,
+      error: null,
+
+      clearError: () => set({ error: null }),
+
+      login: async (payload) => {
+        set({ isLoading: true, error: null });
+
+        try {
+          const response = await login(payload);
+
+          setTokenCookie(response.token);
+          set({ token: response.token, user: response.data, isLoading: false, error: null });
+        } catch (error) {
+          set({ isLoading: false, error: toErrorMessage(error, "Login gagal") });
+          throw error;
+        }
+      },
+
+      register: async (payload) => {
+        set({ isLoading: true, error: null });
+
+        try {
+          await register(payload);
+          set({ isLoading: false, error: null });
+        } catch (error) {
+          set({ isLoading: false, error: toErrorMessage(error, "Registrasi gagal") });
+          throw error;
+        }
+      },
+
+      logout: () => {
+        clearTokenCookie();
+        set({ token: null, user: null, error: null });
+      },
+    }),
+    {
+      name: "auth-store",
+      partialize: (state) => ({ token: state.token, user: state.user }),
+    },
+  ),
+);
