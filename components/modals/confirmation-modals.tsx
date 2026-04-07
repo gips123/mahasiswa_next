@@ -3,8 +3,6 @@
 import React, { useEffect } from "react";
 import Image from "next/image";
 
-type ModalType = "danger" | "warning" | "info" | "success";
-
 interface ConfirmationModalProps {
   isOpen: boolean;
   onClose: () => void;
@@ -13,7 +11,7 @@ interface ConfirmationModalProps {
   description: string;
   confirmText?: string;
   cancelText?: string;
-  type?: ModalType;
+  type?: "info" | "warning" | "danger" | "success";
   isLoading?: boolean;
 }
 
@@ -57,13 +55,11 @@ export const ConfirmationModal: React.FC<ConfirmationModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-      {/* Backdrop */}
       <div 
         className="fixed inset-0 bg-black/50 transition-opacity" 
         onClick={!isLoading ? onClose : undefined}
       />
       
-      {/* Modal */}
       <div className="relative z-50 w-full max-w-md transform overflow-hidden rounded-lg bg-white p-6 text-center align-middle shadow-xl transition-all">
         <div className="flex justify-start items-start border-b border-gray-200 pb-3 px-6 -mx-6 mb-7">
             <span>Confirmation</span>
